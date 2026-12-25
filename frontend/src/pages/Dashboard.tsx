@@ -93,53 +93,66 @@ export function Dashboard({ store, onToggleSlot }: Props) {
       </div>
 
       <section
-        className="overflow-hidden rounded-2xl border border-emerald-100 bg-[#17382D] text-white shadow-[0_10px_30px_rgba(23,56,45,0.16)] dark:border-emerald-900"
+        className="overflow-hidden rounded-[34px] bg-[#194F45] px-5 pb-6 pt-5 text-white shadow-[0_12px_30px_rgba(23,56,45,0.16)]"
         aria-label="Today's mission summary"
       >
-        <div className="p-4">
-          <div className="flex items-start justify-between gap-4">
-            <div className="min-w-0">
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-100">
-                <Target className="h-3.5 w-3.5" />
-                Day {String(todayMission.dayNumber).padStart(2, '0')}
-              </div>
-              <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-emerald-100/60">
-                Today’s Mission
-              </p>
-              <h3 className="mt-1 font-malayalam text-[15px] font-extrabold leading-snug">
-                {todayMission.mainTopic}
-              </h3>
-            </div>
-            <div
-              className="relative flex h-20 w-20 shrink-0 items-center justify-center rounded-full"
-              style={{
-                background: `conic-gradient(var(--festival-accent, #F5C79A) ${progressPercent * 3.6}deg, rgba(255,255,255,0.14) 0deg)`,
-              }}
-              aria-label={`${progressPercent}% mission progress`}
-            >
-              <div className="flex h-[64px] w-[64px] flex-col items-center justify-center rounded-full bg-[#17382D]">
-                <span className="text-lg font-extrabold leading-none">{progressPercent}%</span>
-                <span className="mt-1 text-[8px] font-bold uppercase tracking-[0.12em] text-emerald-100/60">Done</span>
-              </div>
-            </div>
+        <div className="flex items-start justify-between">
+          <div className="min-w-0 pr-3">
+            <h3 className="text-[54px] font-black leading-[0.95] tracking-tight">
+              Day {todayMission.dayNumber}
+            </h3>
+            <p className="mt-3 truncate text-[20px] font-bold leading-tight text-white/95">
+              {todayMission.mainSubject}, {todayMission.phase.toLowerCase()}
+            </p>
           </div>
-          <p className="mt-3 text-xs text-emerald-100/70">
-            {todayMission.mainSubject} · {todayMission.phase}
-          </p>
+          <div
+            className="relative flex h-[116px] w-[116px] shrink-0 items-center justify-center rounded-full"
+            style={{
+              background: `conic-gradient(#EBC35A ${progressPercent * 3.6}deg, rgba(0,0,0,0.12) 0deg)`,
+            }}
+            aria-label={`${progressPercent}% mission progress`}
+          >
+            <div className="absolute inset-[13px] rounded-full bg-[#194F45] shadow-[inset_0_0_0_10px_rgba(0,0,0,0.10)]" />
+            <div className="relative flex flex-col items-center">
+              <span className="text-[38px] font-black leading-none">{progressPercent}%</span>
+              <span className="mt-1 text-[16px] font-bold leading-none text-white/90">done</span>
+            </div>
+            {progressPercent === 0 && (
+              <span className="absolute right-[9px] top-[7px] h-3 w-3 rounded-full bg-[#F3C95B]" />
+            )}
+          </div>
         </div>
 
-        <div className="grid grid-cols-3 border-t border-white/10 bg-white/[0.04]">
-          <div className="px-4 py-3 text-center">
-            <p className="text-sm font-extrabold">{completedCount}/{timetable.length}</p>
-            <p className="mt-0.5 text-[9px] font-semibold uppercase tracking-wide text-emerald-100/50">Sessions</p>
+        <div className="mt-9 flex items-end justify-between gap-3">
+          <p className="text-[21px] font-black">Sessions</p>
+          <p className="text-[21px] font-black">{completedCount} of {timetable.length}</p>
+        </div>
+        <div className="mt-5 grid grid-cols-7 gap-2">
+          {timetable.slice(0, 7).map((slot, index) => {
+            const done = progress.completedSlotIds.includes(slot.id);
+            return (
+              <div
+                key={slot.id}
+                className={`h-14 rounded-2xl border-[3px] border-transparent bg-[#2B6961] ${
+                  index === completedCount && !done ? 'border-[#F4CA5B]' : done ? 'border-[#F4CA5B] bg-[#4C7B6E]' : ''
+                }`}
+              >
+                {done && (
+                  <span className="flex h-full items-center justify-center text-sm font-black text-[#F4CA5B]">✓</span>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="mt-10 flex items-end justify-between gap-4">
+          <div className="flex items-end gap-2">
+            <span className="text-[44px] font-black leading-none">{completedMinutes}</span>
+            <span className="pb-1 text-[20px] font-bold text-white/80">minutes studied</span>
           </div>
-          <div className="border-x border-white/10 px-4 py-3 text-center">
-            <p className="text-sm font-extrabold">{completedMinutes}</p>
-            <p className="mt-0.5 text-[9px] font-semibold uppercase tracking-wide text-emerald-100/50">Minutes</p>
-          </div>
-          <div className="px-4 py-3 text-center">
-            <p className="text-sm font-extrabold">{todayMission.plannedMinutes}</p>
-            <p className="mt-0.5 text-[9px] font-semibold uppercase tracking-wide text-emerald-100/50">Planned</p>
+          <div className="flex items-end gap-2 text-right">
+            <span className="text-[44px] font-black leading-none">{todayMission.plannedMinutes}</span>
+            <span className="max-w-[98px] pb-1 text-[18px] font-bold leading-tight text-white/80">minutes planned</span>
           </div>
         </div>
       </section>
