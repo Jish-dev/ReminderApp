@@ -4,14 +4,6 @@
 
 Kerala PSC Police Constable (APB) & Woman Police Constable 154-day study preparation PWA.
 
-## Quick Start
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
 ## Included in V1
 - Mobile-first PWA setup (`vite-plugin-pwa`)
 - SheetJS (`.xlsx`) 154-day planner importer & validator
