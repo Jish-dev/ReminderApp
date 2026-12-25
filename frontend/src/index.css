@@ -1,0 +1,636 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: 'Inter', 'Noto Sans Malayalam', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dark body {
+  background: #020617;
+  color: #f1f5f9;
+}
+
+.dark .bg-white {
+  background-color: #0f172a !important;
+}
+
+.dark .bg-slate-50,
+.dark .bg-slate-100 {
+  background-color: #1e293b !important;
+}
+
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-300 {
+  border-color: #334155 !important;
+}
+
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-slate-700 {
+  color: #f1f5f9 !important;
+}
+
+.dark .text-slate-600,
+.dark .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+.dark .text-slate-400 {
+  color: #64748b !important;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+:root[data-festival='christmas'] body {
+  background: #fff8f8;
+}
+
+:root[data-festival='christmas'] header {
+  border-bottom-color: rgba(22, 101, 52, 0.18) !important;
+  background: #b91c1c !important;
+  color: #fff;
+}
+
+:root[data-festival='christmas'] header p,
+:root[data-festival='christmas'] header a {
+  color: #fff !important;
+}
+
+:root[data-festival='christmas'] header,
+:root[data-festival='christmas'] header p,
+:root[data-festival='christmas'] header span,
+:root[data-festival='christmas'] header strong,
+:root[data-festival='christmas'] header .header-subtitle {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(76, 0, 0, 0.28);
+}
+
+:root[data-festival='christmas'] header p.text-slate-900,
+:root[data-festival='christmas'] header p.dark\:text-slate-100,
+:root[data-festival='christmas'] header p.text-slate-100,
+:root[data-festival='christmas'] header .text-slate-900,
+:root[data-festival='christmas'] header .dark\:text-slate-100 {
+  color: #ffffff !important;
+}
+
+:root[data-festival='christmas'] header .header-subtitle {
+  color: #fff7ed !important;
+  letter-spacing: 0.14em;
+  text-shadow: 0 1px 2px rgba(76, 0, 0, 0.35);
+}
+
+.dark header .header-subtitle {
+  color: #a7f3d0 !important;
+  opacity: 1;
+}
+
+:root[data-festival='christmas'] header span,
+:root[data-festival='christmas'] header svg {
+  color: #fff;
+}
+
+:root[data-festival='christmas'] header button,
+:root[data-festival='christmas'] header a {
+  background: rgba(255,255,255,.96) !important;
+  color: #b91c1c !important;
+  box-shadow: 0 6px 16px rgba(76, 0, 0, .12);
+}
+
+:root[data-festival='christmas'] header button svg,
+:root[data-festival='christmas'] header a svg {
+  color: #b91c1c !important;
+}
+
+:root[data-festival='christmas'] header .border-slate-200,
+:root[data-festival='christmas'] header button,
+:root[data-festival='christmas'] header a {
+  border-color: rgba(255,255,255,.42) !important;
+}
+
+:root[data-festival='christmas'] nav {
+  border: 2px solid rgba(185,28,28,.55) !important;
+  background: rgba(255,250,250,.96) !important;
+}
+
+:root[data-festival='christmas'] nav [aria-current='page'] {
+  background: #166534 !important;
+  color: #fff !important;
+}
+
+:root[data-festival='christmas'] .rounded-2xl {
+  border-color: rgba(22, 101, 52, 0.16);
+}
+
+:root[data-festival='christmas'] .bg-emerald-600,
+:root[data-festival='christmas'] .bg-emerald-700 {
+  background-color: #b91c1c !important;
+}
+
+:root[data-festival='christmas'] .text-emerald-700,
+:root[data-festival='christmas'] .text-emerald-600 {
+  color: #166534 !important;
+}
+
+.christmas-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 16px 0;
+  padding: 9px 12px;
+  border: 1px solid rgba(185,28,28,.18);
+  border-radius: 16px;
+  background: #fff7f7;
+  color: #b91c1c;
+  font-family: 'Noto Sans Malayalam', 'Inter', sans-serif;
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(185,28,28,.08);
+}
+
+.christmas-snow {
+  position: absolute;
+  z-index: 35;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(185,28,28,.35);
+  pointer-events: none;
+  animation: snow-float 7s ease-in-out infinite;
+}
+
+.christmas-snow-one { left: 18%; top: 18%; font-size: 18px; }
+.christmas-snow-two { left: 72%; top: 12%; font-size: 24px; animation-delay: -2s; }
+.christmas-snow-three { left: 84%; top: 42%; font-size: 14px; animation-delay: -4s; }
+
+.festival-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 16px 0;
+  padding: 9px 12px;
+  border-radius: 16px;
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.onam-banner {
+  border: 1px solid #f59e0b;
+  background: #fff7ed;
+  color: #7c2d12;
+}
+
+.new-year-banner {
+  border: 1px solid #a78bfa;
+  background: #f4f3ff;
+  color: #4338ca;
+}
+
+.national-banner {
+  border: 1px solid #1d4ed8;
+  background: #fffaf5;
+  color: #1d4ed8;
+}
+
+@keyframes snow-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(10px) rotate(12deg); }
+}
+
+:root[data-festival='onam'] body {
+  background: #fff7ed;
+}
+
+:root[data-festival='onam'] header {
+  border-bottom-color: rgba(154, 52, 18, 0.18) !important;
+  background: rgba(255, 247, 237, 0.95) !important;
+}
+
+:root[data-festival='onam'] .rounded-2xl {
+  border-color: rgba(154, 52, 18, 0.14);
+}
+
+:root[data-festival='onam'] .bg-emerald-600,
+:root[data-festival='onam'] .bg-emerald-700 {
+  background-color: #7c2d12 !important;
+}
+
+:root[data-festival='onam'] .text-emerald-700,
+:root[data-festival='onam'] .text-emerald-600 {
+  color: #9a3412 !important;
+}
+
+:root[data-festival='republic-day'] body,
+:root[data-festival='independence-day'] body {
+  background: #fffaf5;
+}
+
+:root[data-festival='republic-day'] header,
+:root[data-festival='independence-day'] header {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border-bottom: 3px solid #1d4ed8;
+}
+
+:root[data-festival='republic-day'] .bg-emerald-600,
+:root[data-festival='independence-day'] .bg-emerald-600 {
+  background-color: #1d4ed8 !important;
+}
+
+:root[data-festival='republic-day'] .text-emerald-700,
+:root[data-festival='independence-day'] .text-emerald-700 {
+  color: #1d4ed8 !important;
+}
+
+:root[data-festival='new-year'] body {
+  background: #f4f3ff;
+}
+
+:root {
+  --festival-accent: #d5b66e;
+  --festival-primary: #263f34;
+  --festival-secondary: #a86a45;
+  --festival-surface: #fffdf8;
+}
+
+:root[data-festival='christmas'] {
+  --festival-accent: #d4af37;
+  --festival-primary: #166534;
+  --festival-secondary: #b91c1c;
+  --festival-surface: #fffafa;
+}
+
+:root[data-festival='onam'] {
+  --festival-accent: #f59e0b;
+  --festival-primary: #7c2d12;
+  --festival-secondary: #365314;
+  --festival-surface: #fffaf0;
+}
+
+:root[data-festival='republic-day'],
+:root[data-festival='independence-day'] {
+  --festival-accent: #f97316;
+  --festival-primary: #1d4ed8;
+  --festival-secondary: #166534;
+  --festival-surface: #fffaf5;
+}
+
+:root[data-festival='independence-day'] {
+  --festival-accent: #22c55e;
+  --festival-primary: #166534;
+  --festival-secondary: #ea580c;
+}
+
+:root[data-festival='new-year'] {
+  --festival-accent: #f59e0b;
+  --festival-primary: #4338ca;
+  --festival-secondary: #7c3aed;
+  --festival-surface: #f8f7ff;
+}
+
+:root:not([data-festival='normal']) body {
+  color-scheme: light;
+}
+
+:root[data-festival='christmas'] .bg-slate-950,
+:root[data-festival='christmas'] .dark\\:bg-slate-950,
+:root[data-festival='onam'] .bg-slate-950,
+:root[data-festival='onam'] .dark\\:bg-slate-950,
+:root[data-festival='republic-day'] .bg-slate-950,
+:root[data-festival='independence-day'] .bg-slate-950,
+:root[data-festival='new-year'] .bg-slate-950 {
+  background-color: var(--festival-primary) !important;
+}
+
+:root[data-festival='christmas'] section[aria-label="Today's mission summary"],
+:root[data-festival='onam'] section[aria-label="Today's mission summary"],
+:root[data-festival='republic-day'] section[aria-label="Today's mission summary"],
+:root[data-festival='independence-day'] section[aria-label="Today's mission summary"],
+:root[data-festival='new-year'] section[aria-label="Today's mission summary"] {
+  background: var(--festival-primary) !important;
+  border-color: color-mix(in srgb, var(--festival-accent) 35%, transparent) !important;
+  box-shadow: 0 14px 34px color-mix(in srgb, var(--festival-primary) 24%, transparent);
+}
+
+:root[data-festival='christmas'] section[aria-label="Today's mission summary"] [class*="bg-[#17382D]"],
+:root[data-festival='onam'] section[aria-label="Today's mission summary"] [class*="bg-[#17382D]"],
+:root[data-festival='republic-day'] section[aria-label="Today's mission summary"] [class*="bg-[#17382D]"],
+:root[data-festival='independence-day'] section[aria-label="Today's mission summary"] [class*="bg-[#17382D]"],
+:root[data-festival='new-year'] section[aria-label="Today's mission summary"] [class*="bg-[#17382D]"] {
+  background: var(--festival-primary) !important;
+}
+
+:root[data-festival='christmas'] main,
+:root[data-festival='onam'] main,
+:root[data-festival='republic-day'] main,
+:root[data-festival='independence-day'] main,
+:root[data-festival='new-year'] main {
+  background: color-mix(in srgb, var(--festival-surface) 78%, transparent);
+}
+
+:root[data-festival='christmas'] nav,
+:root[data-festival='onam'] nav,
+:root[data-festival='republic-day'] nav,
+:root[data-festival='independence-day'] nav,
+:root[data-festival='new-year'] nav {
+  border-color: color-mix(in srgb, var(--festival-accent) 42%, transparent) !important;
+  box-shadow: 0 12px 34px color-mix(in srgb, var(--festival-primary) 18%, transparent);
+}
+
+:root[data-festival='christmas'] nav [aria-current='page'],
+:root[data-festival='onam'] nav [aria-current='page'],
+:root[data-festival='republic-day'] nav [aria-current='page'],
+:root[data-festival='independence-day'] nav [aria-current='page'],
+:root[data-festival='new-year'] nav [aria-current='page'] {
+  background: color-mix(in srgb, var(--festival-accent) 24%, white) !important;
+  color: var(--festival-primary) !important;
+}
+
+:root[data-festival='christmas'] .bg-white,
+:root[data-festival='onam'] .bg-white,
+:root[data-festival='republic-day'] .bg-white,
+:root[data-festival='independence-day'] .bg-white,
+:root[data-festival='new-year'] .bg-white {
+  background-color: var(--festival-surface) !important;
+}
+
+:root[data-festival='christmas'] .border-slate-100,
+:root[data-festival='onam'] .border-slate-100,
+:root[data-festival='republic-day'] .border-slate-100,
+:root[data-festival='independence-day'] .border-slate-100,
+:root[data-festival='new-year'] .border-slate-100 {
+  border-color: color-mix(in srgb, var(--festival-accent) 22%, white) !important;
+}
+
+/* Solid dark-mode surfaces for both standard and festival themes */
+.dark body {
+  background: #020617;
+  color: #f1f5f9;
+}
+
+.dark main,
+.dark .mx-auto {
+  background: #020617;
+}
+
+.dark .bg-white,
+.dark header,
+.dark nav,
+.dark section,
+.dark section[class*="rounded-"] {
+  color: #f1f5f9;
+}
+
+.dark header {
+  background: #0f172a !important;
+  border-bottom-color: #334155 !important;
+}
+
+.dark nav {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+.dark .bg-white,
+.dark .bg-slate-50,
+.dark .bg-slate-100 {
+  background-color: #111827 !important;
+  color: #f1f5f9;
+}
+
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-slate-300,
+.dark .border-slate-700,
+.dark .border-slate-800 {
+  border-color: #334155 !important;
+}
+
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-slate-700,
+.dark .text-slate-600,
+.dark .text-slate-500,
+.dark .text-slate-400 {
+  color: #cbd5e1 !important;
+}
+
+:root.dark[data-festival='christmas'] body,
+.dark:root[data-festival='christmas'] body {
+  background: #071612;
+}
+
+:root.dark[data-festival='christmas'] header,
+.dark:root[data-festival='christmas'] header {
+  background: #7f1d1d !important;
+  border-bottom-color: #166534 !important;
+}
+
+:root.dark[data-festival='onam'] body,
+.dark:root[data-festival='onam'] body {
+  background: #18110a;
+}
+
+:root.dark[data-festival='onam'] header,
+.dark:root[data-festival='onam'] header {
+  background: #431407 !important;
+  border-bottom-color: #78350f !important;
+}
+
+:root.dark[data-festival='republic-day'] body,
+:root.dark[data-festival='independence-day'] body,
+:root.dark[data-festival='new-year'] body,
+.dark:root[data-festival='republic-day'] body,
+.dark:root[data-festival='independence-day'] body,
+.dark:root[data-festival='new-year'] body {
+  background: #020617;
+}
+
+/* Final dark-theme overrides: festival colors must not replace text/surface contrast. */
+.dark body,
+:root.dark[data-festival] body,
+:root.dark body {
+  background: #020617 !important;
+  color: #f1f5f9 !important;
+}
+
+.dark .mx-auto,
+.dark main,
+:root.dark[data-festival] main,
+:root.dark[data-festival] .mx-auto {
+  background: #020617 !important;
+  color: #f1f5f9 !important;
+}
+
+:root.dark[data-festival] .bg-white,
+:root.dark[data-festival] .bg-slate-50,
+:root.dark[data-festival] .bg-slate-100,
+.dark:root[data-festival] .bg-white,
+.dark:root[data-festival] .bg-slate-50,
+.dark:root[data-festival] .bg-slate-100 {
+  background-color: #111827 !important;
+  color: #f1f5f9 !important;
+}
+
+:root.dark[data-festival] header,
+.dark:root[data-festival] header {
+  background: #0f172a !important;
+  color: #f1f5f9 !important;
+  border-bottom-color: #334155 !important;
+  border-bottom-width: 1px !important;
+}
+
+:root.dark[data-festival] header p,
+:root.dark[data-festival] header a,
+.dark:root[data-festival] header p,
+.dark:root[data-festival] header a {
+  color: #f1f5f9 !important;
+}
+
+:root.dark[data-festival] nav,
+.dark:root[data-festival] nav {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+:root.dark[data-festival] nav [aria-current='page'],
+.dark:root[data-festival] nav [aria-current='page'] {
+  background: #064e3b !important;
+  color: #a7f3d0 !important;
+}
+
+:root.dark[data-festival] section,
+.dark:root[data-festival] section {
+  border-color: #334155 !important;
+  color: #f1f5f9;
+}
+
+:root.dark[data-festival] section[aria-label="Today's mission summary"],
+.dark:root[data-festival] section[aria-label="Today's mission summary"] {
+  background: #17382d !important;
+  color: #ffffff !important;
+  border-color: #334155 !important;
+}
+
+:root {
+  --festival-soft: #fff7ed;
+  --festival-soft-dark: #431407;
+  --festival-accent-ink: #c2410c;
+  --festival-accent: #d5b66e;
+  --festival-primary: #263f34;
+  --festival-secondary: #a86a45;
+}
+
+:root[data-festival='christmas'] {
+  --festival-soft: #fff1f2;
+  --festival-soft-dark: #450a0a;
+  --festival-accent-ink: #b91c1c;
+  --festival-accent: #d4af37;
+  --festival-primary: #166534;
+  --festival-secondary: #b91c1c;
+}
+
+:root[data-festival='onam'] {
+  --festival-soft: #fff7ed;
+  --festival-soft-dark: #431407;
+  --festival-accent-ink: #9a3412;
+  --festival-accent: #f59e0b;
+  --festival-primary: #7c2d12;
+  --festival-secondary: #365314;
+}
+
+:root[data-festival='republic-day'],
+:root[data-festival='independence-day'] {
+  --festival-soft: #eff6ff;
+  --festival-soft-dark: #172554;
+  --festival-accent-ink: #1d4ed8;
+  --festival-accent: #f97316;
+  --festival-primary: #1d4ed8;
+  --festival-secondary: #166534;
+}
+
+:root[data-festival='independence-day'] {
+  --festival-accent-ink: #166534;
+  --festival-primary: #166534;
+  --festival-accent: #22c55e;
+}
+
+:root[data-festival='new-year'] {
+  --festival-soft: #f5f3ff;
+  --festival-soft-dark: #2e1065;
+  --festival-accent-ink: #4338ca;
+  --festival-accent: #a78bfa;
+  --festival-primary: #4338ca;
+  --festival-secondary: #7c3aed;
+}
+
+:root:not([data-festival='normal']) [class*="text-orange"],
+:root:not([data-festival='normal']) [class*="text-amber"],
+:root:not([data-festival='normal']) [class*="#A86A45"] {
+  color: var(--festival-accent-ink) !important;
+}
+
+:root:not([data-festival='normal']) [class*="bg-orange"],
+:root:not([data-festival='normal']) [class*="bg-amber"],
+:root:not([data-festival='normal']) [class*="#FFE8D2"],
+:root:not([data-festival='normal']) [class*="#F5C79A"] {
+  background-color: var(--festival-soft) !important;
+}
+
+:root:not([data-festival='normal']) [class*="border-orange"],
+:root:not([data-festival='normal']) [class*="border-amber"],
+:root:not([data-festival='normal']) [class*="#A86A45"] {
+  border-color: var(--festival-accent) !important;
+}
+
+:root:not([data-festival='normal']) [class*="#A85F3B"],
+:root:not([data-festival='normal']) [class*="bg-orange-500"],
+:root:not([data-festival='normal']) [class*="bg-[#A86A45]"] {
+  background-color: var(--festival-primary) !important;
+  color: #fff !important;
+}
+
+:root:not([data-festival='normal']) section[aria-label="Today's mission summary"] {
+  background: var(--festival-primary) !important;
+  border-color: var(--festival-accent) !important;
+}
+
+:root:not([data-festival='normal']) nav [aria-current='page'] {
+  background: var(--festival-soft) !important;
+  color: var(--festival-accent-ink) !important;
+}
+
+.dark:root:not([data-festival='normal']) [class*="dark:bg-orange"],
+.dark:root:not([data-festival='normal']) [class*="dark:bg-amber"] {
+  background-color: var(--festival-soft-dark) !important;
+  color: var(--festival-accent) !important;
+}
