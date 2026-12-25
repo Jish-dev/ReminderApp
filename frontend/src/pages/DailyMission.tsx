@@ -50,16 +50,21 @@ export function DailyMission({ store, onToggleSlot, onMarkComplete }: Props) {
         )}
       </div>
 
-      <section className="rounded-3xl bg-[#A86A45] p-5 text-white shadow-sm">
+      <section className="overflow-hidden rounded-3xl border border-emerald-100 bg-[#17382D] p-5 text-white shadow-[0_10px_30px_rgba(23,56,45,0.16)] dark:border-emerald-900">
         <div className="flex items-center justify-between">
-          <span className="rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wide">
+          <span className="rounded-full bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-emerald-100">
             {mission.mainSubject}
           </span>
-          <span className="text-xs font-semibold text-white/75">
-            {mission.marks ? `${mission.marks} marks · ${mission.priority}` : `${percent}%`}
+          <span className="text-xs font-semibold text-emerald-100/80">
+            {mission.marks ? `${mission.marks} marks` : `${percent}%`}
           </span>
         </div>
-        <h2 className="mt-4 font-malayalam text-xl font-extrabold leading-snug">{mission.mainTopic}</h2>
+        {mission.priority && (
+          <p className="mt-3 text-[10px] font-bold uppercase tracking-[0.16em] text-amber-200">
+            {mission.priority}
+          </p>
+        )}
+        <h2 className="mt-2 whitespace-pre-line font-malayalam text-xl font-extrabold leading-snug">{mission.mainTopic}</h2>
         <p className="mt-2 text-xs text-white/75">
           {mission.date} · {mission.phase} · {mission.plannedMinutes} minutes
         </p>
