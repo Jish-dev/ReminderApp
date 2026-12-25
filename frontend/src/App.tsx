@@ -12,8 +12,7 @@ import { MissionProgressStore } from './types/planner';
 import { getOrCreateDayProgress, loadStore, saveStore } from './services/storage';
 import { loadReminderSettings, saveReminderSettings, showReminderNotification } from './services/reminders';
 import { createLocalAccount, getLocalAccount, isAuthenticated, signIn } from './services/auth';
-import { SyllabusImportModal } from './components/SyllabusImportModal';
-import { importSyllabusPdf, loadNormalizedSyllabus, replaceImportedSyllabus, type NormalizedSyllabus } from './services/syllabusImport';
+import { loadNormalizedSyllabus, type NormalizedSyllabus } from './services/syllabusImport';
 import { generatePlannerDaysFromSyllabus } from './services/syllabusPlanner';
 
 function ScrollToTop() {
@@ -35,8 +34,6 @@ export default function App() {
   const [authEmail, setAuthEmail] = useState('');
   const [authPassword, setAuthPassword] = useState('');
   const [authError, setAuthError] = useState('');
-  const [showFirstSyllabus, setShowFirstSyllabus] = useState(false);
-
   useEffect(() => {
     const applySyllabus = (event?: Event) => {
       const customEvent = event as CustomEvent<NormalizedSyllabus | null> | undefined;
@@ -51,17 +48,6 @@ export default function App() {
 
     applySyllabus();
     window.addEventListener('mission-syllabus-change', applySyllabus);
-
-    if (!loadNormalizedSyllabus()) {
-      void fetch('/Police Constable-corrected.pdf')
-        .then((response) => {
-          if (!response.ok) throw new Error('Unable to load the bundled syllabus.');
-          return response.arrayBuffer();
-        })
-        .then((buffer) => importSyllabusPdf(new File([buffer], 'Police Constable-corrected.pdf', { type: 'application/pdf' })))
-        .then((syllabus) => replaceImportedSyllabus(syllabus))
-        .catch((error) => console.error('Failed to load bundled syllabus:', error));
-    }
 
     return () => window.removeEventListener('mission-syllabus-change', applySyllabus);
   }, []);
@@ -269,7 +255,6 @@ export default function App() {
           </Route>
         </Routes>
       </BrowserRouter>
-      {showFirstSyllabus && <SyllabusImportModal firstStart onClose={() => setShowFirstSyllabus(false)} />}
     </>
   );
 }
