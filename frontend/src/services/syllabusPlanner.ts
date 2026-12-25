@@ -3,19 +3,27 @@ import type { PlannerDay } from '../types/planner';
 import { EXAM_MARK_DISTRIBUTION, SPECIAL_TOPICS_ACTS } from '../data/officialSyllabus';
 
 export function generatePlannerDaysFromSyllabus(syllabus: NormalizedSyllabus): PlannerDay[] {
-  const prioritySubjects = [...EXAM_MARK_DISTRIBUTION].sort((a, b) => {
-    if (a.id === 'special-topics') return -1;
-    if (b.id === 'special-topics') return 1;
-    if (a.id === 'constitution') return -1;
-    if (b.id === 'constitution') return 1;
-    return b.marks - a.marks;
-  });
+  const specialTopic = EXAM_MARK_DISTRIBUTION.find((subject) => subject.id === 'special-topics');
+  const constitution = EXAM_MARK_DISTRIBUTION.find((subject) => subject.id === 'constitution');
+  const regularSubjects = EXAM_MARK_DISTRIBUTION
+    .filter((subject) => subject.id !== 'special-topics')
+    .sort((a, b) => b.marks - a.marks);
   const today = new Date();
   return Array.from({ length: 154 }, (_, index) => {
     const date = new Date(today);
     date.setDate(today.getDate() + index);
-    let subject = prioritySubjects[index % prioritySubjects.length];
-    let topic = subject.subtopics[index % subject.subtopics.length];
+    const dayNumber = index + 1;
+    let subject =
+      dayNumber % 2 === 1
+        ? specialTopic
+        : dayNumber % 4 === 2
+          ? constitution
+          : regularSubjects[index % regularSubjects.length];
+    if (!subject) subject = regularSubjects[index % regularSubjects.length];
+    let topic =
+      subject.id === 'constitution'
+        ? 'Indian Constitution'
+        : subject.subtopics[index % subject.subtopics.length];
 
     if (subject.id === 'special-topics') {
       const act = SPECIAL_TOPICS_ACTS[Math.floor(index / 14) % SPECIAL_TOPICS_ACTS.length];
