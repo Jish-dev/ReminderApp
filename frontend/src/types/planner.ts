@@ -3,6 +3,8 @@ export interface PlannerDay {
   date: string;
   weekday: string;
   phase: string;
+  marks?: number;
+  priority?: string;
   mainSubject: string;
   mainTopic: string;
   mathsOrBacklog: string;

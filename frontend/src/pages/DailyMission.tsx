@@ -17,7 +17,7 @@ export function DailyMission({ store, onToggleSlot, onMarkComplete }: Props) {
   const dayNumber = dayParam ? parseInt(dayParam, 10) : fallback.dayNumber;
   const mission = store.plannerDays.find((day) => day.dayNumber === dayNumber) ?? fallback;
   const progress = getOrCreateDayProgress(store, mission.dayNumber);
-  const timetable = getTimetableForDay(mission.weekday);
+  const timetable = getTimetableForDay(mission.weekday, mission.dayNumber);
   const completed = timetable.filter((slot) => progress.completedSlotIds.includes(slot.id)).length;
   const percent = timetable.length ? Math.round((completed / timetable.length) * 100) : 0;
   const prevDay = mission.dayNumber > 1 ? mission.dayNumber - 1 : null;
@@ -55,7 +55,9 @@ export function DailyMission({ store, onToggleSlot, onMarkComplete }: Props) {
           <span className="rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold uppercase tracking-wide">
             {mission.mainSubject}
           </span>
-          <span className="text-xs font-semibold text-white/75">{percent}%</span>
+          <span className="text-xs font-semibold text-white/75">
+            {mission.marks ? `${mission.marks} marks · ${mission.priority}` : `${percent}%`}
+          </span>
         </div>
         <h2 className="mt-4 font-malayalam text-xl font-extrabold leading-snug">{mission.mainTopic}</h2>
         <p className="mt-2 text-xs text-white/75">

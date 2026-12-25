@@ -35,7 +35,7 @@ export function Dashboard({ store, onToggleSlot }: Props) {
 
   const todayMission = findCurrentMissionDay(store.plannerDays);
   const progress = getOrCreateDayProgress(store, todayMission.dayNumber);
-  const timetable = getTimetableForDay(todayMission.weekday);
+  const timetable = getTimetableForDay(todayMission.weekday, todayMission.dayNumber);
 
   const now = new Date();
   const dateLabel = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });

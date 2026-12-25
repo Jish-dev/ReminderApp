@@ -19,6 +19,8 @@ export const SUNDAY_TIMETABLE: TimetableSlot[] = [
   { id: 'sun-5', timeRange: '07:00–08:00 PM', activity: 'Weekly Current Affairs + Next Week Prep', durationMinutes: 60, isSunday: true },
 ];
 
-export function getTimetableForDay(weekday: string): TimetableSlot[] {
-  return weekday.toLowerCase().includes('sun') ? SUNDAY_TIMETABLE : WEEKDAY_TIMETABLE;
+export function getTimetableForDay(weekday: string, dayNumber = 0): TimetableSlot[] {
+  if (weekday.toLowerCase().includes('sun')) return SUNDAY_TIMETABLE;
+  if (dayNumber === 1) return WEEKDAY_TIMETABLE.filter((slot) => slot.id !== 'slot-1');
+  return WEEKDAY_TIMETABLE;
 }
