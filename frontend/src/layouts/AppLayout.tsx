@@ -25,6 +25,13 @@ export function AppLayout() {
     'new-year': '🎆',
   };
   const festivalCharacter = festivalCharacters[festival.id] ?? '';
+  const festivalBannerDetails: Record<string, { kicker: string; title: string }> = {
+    onam: { kicker: 'Warm wishes', title: 'Happy Onam' },
+    'new-year': { kicker: 'A fresh beginning', title: 'Happy New Year' },
+    'republic-day': { kicker: 'Pride of the nation', title: 'Happy Republic Day' },
+    'independence-day': { kicker: 'Pride of the nation', title: 'Happy Independence Day' },
+  };
+  const festivalBanner = festivalBannerDetails[festival.id];
 
   useEffect(() => {
     document.documentElement.dataset.festival = festival.id;
@@ -123,9 +130,31 @@ export function AppLayout() {
 
         {festival.id === 'christmas' && (
           <div className="christmas-banner" role="status">
-            <span>🎄</span>
-            <strong>Merry Christmas</strong>
-            <span>🎅</span>
+            <span className="christmas-banner-ornament christmas-banner-ornament-left" aria-hidden="true">
+              <span className="christmas-banner-berry" />
+            </span>
+            <div className="christmas-banner-copy">
+              <span className="christmas-banner-kicker">Warm wishes</span>
+              <strong>Merry Christmas</strong>
+            </div>
+            <span className="christmas-banner-ornament christmas-banner-ornament-right" aria-hidden="true">
+              <span className="christmas-banner-berry" />
+            </span>
+          </div>
+        )}
+
+        {festivalBanner && (
+          <div className={`festival-banner festival-banner-${festival.id}`} role="status">
+            <span className="festival-banner-ornament festival-banner-ornament-left" aria-hidden="true">
+              <span className="festival-banner-berry" />
+            </span>
+            <div className="festival-banner-copy">
+              <span className="festival-banner-kicker">{festivalBanner.kicker}</span>
+              <strong>{festivalBanner.title}</strong>
+            </div>
+            <span className="festival-banner-ornament festival-banner-ornament-right" aria-hidden="true">
+              <span className="festival-banner-berry" />
+            </span>
           </div>
         )}
 

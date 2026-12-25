@@ -171,19 +171,150 @@ a {
 }
 
 .christmas-banner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin: 10px 16px 0;
-  padding: 9px 12px;
-  border: 1px solid rgba(185,28,28,.18);
-  border-radius: 16px;
-  background: #fff7f7;
+  min-height: 82px;
+  margin: 12px 16px 0;
+  padding: 10px 68px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.72);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% -20%, rgba(255, 255, 255, 0.32), transparent 48%),
+    linear-gradient(135deg, #7f1d1d 0%, #a81818 48%, #166534 100%);
   color: #b91c1c;
   font-family: 'Noto Sans Malayalam', 'Inter', sans-serif;
-  font-size: 13px;
-  box-shadow: 0 8px 24px rgba(185,28,28,.08);
+  box-shadow:
+    0 12px 26px rgba(127, 29, 29, 0.16),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.08);
+  isolation: isolate;
+}
+
+.christmas-banner::before,
+.christmas-banner::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 150px;
+  height: 150px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+}
+
+.christmas-banner::before {
+  left: -95px;
+  top: -92px;
+  box-shadow:
+    18px 18px 0 -17px rgba(212, 175, 55, 0.8),
+    28px 28px 0 -27px rgba(255, 255, 255, 0.7);
+}
+
+.christmas-banner::after {
+  right: -95px;
+  bottom: -92px;
+  box-shadow:
+    -18px -18px 0 -17px rgba(212, 175, 55, 0.8),
+    -28px -28px 0 -27px rgba(255, 255, 255, 0.7);
+}
+
+.christmas-banner-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  text-align: center;
+}
+
+.christmas-banner-copy strong {
+  color: #fffdf5;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(21px, 6vw, 27px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 8px rgba(76, 0, 0, 0.35);
+}
+
+.christmas-banner-kicker {
+  margin-bottom: 7px;
+  color: #f8df8b;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.christmas-banner-ornament {
+  position: absolute;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  border: 2px solid #e5c76b;
+  border-radius: 50%;
+  background:
+    linear-gradient(135deg, transparent 42%, rgba(255, 255, 255, 0.75) 43%, rgba(255, 255, 255, 0.75) 48%, transparent 49%);
+  box-shadow:
+    0 4px 10px rgba(76, 0, 0, 0.24),
+    inset 0 0 0 4px #b91c1c;
+}
+
+.christmas-banner-ornament::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -9px;
+  width: 7px;
+  height: 8px;
+  border: 1px solid #e5c76b;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  transform: translateX(-50%);
+  background: #166534;
+}
+
+.christmas-banner-ornament::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  width: 1px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.7);
+  transform: translateX(-50%);
+}
+
+.christmas-banner-ornament-left {
+  left: 22px;
+  background-color: #166534;
+}
+
+.christmas-banner-ornament-right {
+  right: 22px;
+  background-color: #fef3c7;
+}
+
+.christmas-banner-berry {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow:
+    5px -3px 0 #ef4444,
+    -5px 3px 0 #ef4444;
+  transform: translate(-50%, -50%);
+}
+
+:root.dark[data-festival='christmas'] .christmas-banner,
+.dark:root[data-festival='christmas'] .christmas-banner {
+  border-color: rgba(229, 199, 107, 0.55);
+  background:
+    radial-gradient(circle at 50% -20%, rgba(255, 255, 255, 0.18), transparent 48%),
+    linear-gradient(135deg, #450a0a 0%, #7f1d1d 48%, #14532d 100%);
 }
 
 .christmas-snow {
@@ -202,33 +333,153 @@ a {
 .christmas-snow-five { left: 62%; top: 78%; font-size: 16px; animation-delay: -5s; }
 
 .festival-banner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin: 10px 16px 0;
-  padding: 9px 12px;
-  border-radius: 16px;
-  font-size: 13px;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  min-height: 82px;
+  margin: 12px 16px 0;
+  padding: 10px 68px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 18px;
+  box-shadow:
+    0 12px 26px rgba(15, 23, 42, 0.14),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.08);
+  isolation: isolate;
 }
 
-.onam-banner {
-  border: 1px solid #f59e0b;
-  background: #fff7ed;
-  color: #7c2d12;
+.festival-banner::before,
+.festival-banner::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 150px;
+  height: 150px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
 }
 
-.new-year-banner {
-  border: 1px solid #a78bfa;
-  background: #f4f3ff;
-  color: #4338ca;
+.festival-banner::before {
+  left: -95px;
+  top: -92px;
 }
 
-.national-banner {
-  border: 1px solid #1d4ed8;
-  background: #fffaf5;
-  color: #1d4ed8;
+.festival-banner::after {
+  right: -95px;
+  bottom: -92px;
+}
+
+.festival-banner-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  text-align: center;
+}
+
+.festival-banner-copy strong {
+  color: #fffdf5;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(20px, 5.5vw, 26px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 8px rgba(15, 23, 42, 0.28);
+}
+
+.festival-banner-kicker {
+  margin-bottom: 7px;
+  color: #fff6c7;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.festival-banner-ornament {
+  position: absolute;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  margin-top: -14px;
+  border: 2px solid #f1d47a;
+  border-radius: 50%;
+  background:
+    linear-gradient(135deg, transparent 42%, rgba(255, 255, 255, 0.75) 43%, rgba(255, 255, 255, 0.75) 48%, transparent 49%);
+  box-shadow:
+    0 4px 10px rgba(15, 23, 42, 0.22),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.16);
+}
+
+.festival-banner-ornament::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -9px;
+  width: 7px;
+  height: 8px;
+  border: 1px solid #f1d47a;
+  border-bottom: 0;
+  border-radius: 3px 3px 0 0;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.festival-banner-ornament::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  width: 1px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.7);
+  transform: translateX(-50%);
+}
+
+.festival-banner-ornament-left { left: 22px; }
+.festival-banner-ornament-right { right: 22px; }
+
+.festival-banner-berry {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 5px -3px 0 #fff, -5px 3px 0 #fff;
+  transform: translate(-50%, -50%);
+}
+
+.festival-banner-onam {
+  background: linear-gradient(135deg, #431407 0%, #9a3412 52%, #365314 100%);
+  border-color: rgba(245, 158, 11, 0.72);
+}
+
+.festival-banner-new-year {
+  background: linear-gradient(135deg, #312e81 0%, #4338ca 48%, #7c3aed 100%);
+  border-color: rgba(196, 181, 253, 0.72);
+}
+
+.festival-banner-republic-day {
+  background: linear-gradient(135deg, #f97316 0%, #fff7ed 50%, #166534 100%);
+  border-color: rgba(29, 78, 216, 0.62);
+}
+
+.festival-banner-independence-day {
+  background: linear-gradient(135deg, #ea580c 0%, #fff7ed 50%, #166534 100%);
+  border-color: rgba(34, 197, 94, 0.62);
+}
+
+:root.dark[data-festival='onam'] .festival-banner,
+.dark:root[data-festival='onam'] .festival-banner,
+:root.dark[data-festival='new-year'] .festival-banner,
+.dark:root[data-festival='new-year'] .festival-banner,
+:root.dark[data-festival='republic-day'] .festival-banner,
+.dark:root[data-festival='republic-day'] .festival-banner,
+:root.dark[data-festival='independence-day'] .festival-banner,
+.dark:root[data-festival='independence-day'] .festival-banner {
+  filter: brightness(0.82) saturate(1.08);
 }
 
 @keyframes snow-float {
