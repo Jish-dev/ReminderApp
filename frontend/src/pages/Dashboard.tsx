@@ -1,26 +1,21 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Bell, Bike, Droplets, Footprints, Plus, Target, Timer, Upload } from 'lucide-react';
-import { MissionProgressStore, PlannerDay } from '../types/planner';
+import { ArrowRight, Bell, Bike, Droplets, Footprints, Target, Timer } from 'lucide-react';
+import { MissionProgressStore } from '../types/planner';
 import { findCurrentMissionDay, getOrCreateDayProgress } from '../services/storage';
 import { getTimetableForDay } from '../data/defaultTimetable';
-import { ExcelImportModal } from '../components/ExcelImportModal';
 import { loadReminderSettings } from '../services/reminders';
 
 interface Props {
   store: MissionProgressStore;
-  onImportPlanner: (days: PlannerDay[], fileName: string) => void;
   onToggleSlot: (dayNumber: number, slotId: string, duration: number) => void;
 }
 
-export function Dashboard({ store, onImportPlanner, onToggleSlot }: Props) {
-  const [showImport, setShowImport] = useState(false);
-  const [reminderEnabled, setReminderEnabled] = useState(
-    () => {
-      const reminder = loadReminderSettings();
-      return Boolean(reminder.morningEnabled && reminder.eveningEnabled);
-    },
-  );
+export function Dashboard({ store, onToggleSlot }: Props) {
+  const [reminderEnabled, setReminderEnabled] = useState(() => {
+    const reminder = loadReminderSettings();
+    return Boolean(reminder.morningEnabled && reminder.eveningEnabled);
+  });
 
   useEffect(() => {
     const updateReminderVisibility = () => {
@@ -61,18 +56,17 @@ export function Dashboard({ store, onImportPlanner, onToggleSlot }: Props) {
   return (
     <div className="space-y-5">
       <div className="flex items-start justify-between">
-        <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400">Today</p>
-          <h2 className="mt-1 text-[22px] font-extrabold tracking-tight text-slate-950 dark:text-slate-100">{dateLabel}</h2>
+        <div className="min-w-0">
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400">
+            Today · 154-day study plan
+          </p>
+          <h2 className="mt-1 text-[22px] font-extrabold tracking-tight text-slate-950 dark:text-slate-100">
+            {dateLabel}
+          </h2>
         </div>
-        <button
-          onClick={() => setShowImport(true)}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
-          aria-label="Import planner"
-          title="Import Excel planner"
-        >
-          <Upload className="h-4 w-4" />
-        </button>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-sm font-extrabold text-emerald-700 shadow-sm dark:border-slate-700 dark:bg-slate-900 dark:text-emerald-400">
+          {String(todayMission.dayNumber).padStart(2, '0')}
+        </span>
       </div>
 
       <div className="grid grid-cols-7 gap-1.5">
@@ -184,11 +178,13 @@ export function Dashboard({ store, onImportPlanner, onToggleSlot }: Props) {
               onClick={() => onToggleSlot(todayMission.dayNumber, slot.id, slot.durationMinutes)}
               className="flex w-full items-center gap-3 rounded-2xl border border-slate-100 bg-white px-3 py-3 text-left shadow-[0_2px_12px_rgba(15,23,42,0.04)] dark:border-slate-800 dark:bg-slate-900"
             >
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${
-                done
-                  ? 'border-orange-500 bg-orange-500 text-white'
-                  : 'border-slate-200 bg-slate-50 text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400'
-              }`}>
+              <span
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${
+                  done
+                    ? 'border-orange-500 bg-orange-500 text-white'
+                    : 'border-slate-200 bg-slate-50 text-slate-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400'
+                }`}
+              >
                 {done ? <span className="text-sm">✓</span> : <Icon className="h-4 w-4" />}
               </span>
               <span className="min-w-0 flex-1">
@@ -206,24 +202,6 @@ export function Dashboard({ store, onImportPlanner, onToggleSlot }: Props) {
           );
         })}
       </div>
-
-      <div className="flex justify-end">
-        <button
-          type="button"
-          onClick={() => setShowImport(true)}
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-[#A86A45] text-white shadow-lg"
-          aria-label="Add routine"
-        >
-          <Plus className="h-5 w-5" />
-        </button>
-      </div>
-
-      {showImport && (
-        <ExcelImportModal
-          onClose={() => setShowImport(false)}
-          onImport={(days, fileName) => onImportPlanner(days, fileName)}
-        />
-      )}
     </div>
   );
 }

@@ -1,26 +1,51 @@
 import { DayProgress, MissionProgressStore, PlannerDay } from '../types/planner';
-import { SAMPLE_PLANNER_DAYS } from '../data/samplePlanner';
-
 const STORAGE_KEY = 'mission_khaki_daily_v1';
+
+const MAIN_SUBJECTS = [
+  'Indian Constitution',
+  'General Science',
+  'History',
+  'Geography',
+  'Economics',
+  'Current Affairs',
+];
+
+export function createDefaultPlannerDays(): PlannerDay[] {
+  const today = new Date();
+  return Array.from({ length: 154 }, (_, index) => {
+    const date = new Date(today);
+    date.setDate(today.getDate() + index);
+    const dayNumber = index + 1;
+    const subject = MAIN_SUBJECTS[index % MAIN_SUBJECTS.length];
+    return {
+      dayNumber,
+      date: date.toISOString().split('T')[0],
+      weekday: date.toLocaleDateString('en-US', { weekday: 'long' }),
+      phase: `Phase ${Math.min(4, Math.floor(index / 38) + 1)}`,
+      mainSubject: subject,
+      mainTopic: `${subject} - Topic ${Math.floor(index / MAIN_SUBJECTS.length) + 1}`,
+      mathsOrBacklog: index % 2 === 0 ? 'Quantitative Aptitude practice' : 'Reasoning and backlog revision',
+      languageOrPyq: 'Previous year questions',
+      languageTopic: 'Malayalam and English practice',
+      currentAffairs: 'Daily national and Kerala current affairs',
+      mcqReference: `Mixed MCQ set ${dayNumber}`,
+      plannedMinutes: 270,
+    };
+  });
+}
 
 export function loadStore(): MissionProgressStore {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const stored = JSON.parse(raw) as MissionProgressStore;
-      if (!stored.importedFileName) {
-        return {
-          ...stored,
-          plannerDays: SAMPLE_PLANNER_DAYS,
-        };
-      }
-      return stored;
+      if (Array.isArray(stored.plannerDays) && stored.plannerDays.length > 0) return stored;
     }
   } catch (err) {
     console.error('Failed to read local store:', err);
   }
   return {
-    plannerDays: SAMPLE_PLANNER_DAYS,
+    plannerDays: createDefaultPlannerDays(),
     progressByDay: {},
   };
 }
@@ -35,7 +60,20 @@ export function getTodayIso(): string {
 }
 
 export function findCurrentMissionDay(days: PlannerDay[]): PlannerDay {
-  return days[0];
+  return days[0] ?? {
+    dayNumber: 0,
+    date: '',
+    weekday: '',
+    phase: '',
+    mainSubject: '',
+    mainTopic: '',
+    mathsOrBacklog: '',
+    languageOrPyq: '',
+    languageTopic: '',
+    currentAffairs: '',
+    mcqReference: '',
+    plannedMinutes: 0,
+  };
 }
 
 export function getOrCreateDayProgress(store: MissionProgressStore, dayNumber: number): DayProgress {

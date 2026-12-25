@@ -13,6 +13,8 @@ export interface PlannerDay {
   plannedMinutes: number;
 }
 
+export type MissionDay = PlannerDay;
+
 export interface TimetableSlot {
   id: string;
   timeRange: string;

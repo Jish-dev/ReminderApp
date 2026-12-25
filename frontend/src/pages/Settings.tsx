@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Bell, Moon, Sun, Trash2 } from 'lucide-react';
+import { Bell, LogOut, Moon, Sun, Trash2, User } from 'lucide-react';
 import {
   loadReminderSettings,
   requestReminderPermission,
   saveReminderSettings,
   ReminderSettings,
 } from '../services/reminders';
+import { getLocalAccount, signOut } from '../services/auth';
 
 export function Settings() {
   const [theme, setTheme] = useState<'light' | 'dark'>(
@@ -13,6 +14,7 @@ export function Settings() {
   );
   const [reminder, setReminder] = useState<ReminderSettings>(() => loadReminderSettings());
   const [message, setMessage] = useState('');
+  const account = getLocalAccount();
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
     localStorage.setItem('mission-theme', theme);
@@ -54,9 +56,15 @@ export function Settings() {
   }
 
   function resetAppData() {
-    if (!window.confirm('Reset all study progress and imported planner data?')) return;
+    if (!window.confirm('Reset all study progress and reminder settings?')) return;
     localStorage.removeItem('mission_khaki_daily_v1');
     localStorage.removeItem('mission_khaki_morning_reminder');
+    localStorage.removeItem('mission_khaki_custom_syllabus');
+    window.location.href = '/';
+  }
+
+  function handleSignOut() {
+    signOut();
     window.location.href = '/';
   }
 
@@ -113,6 +121,28 @@ export function Settings() {
         </div>
 
       </section>
+
+      {account && (
+        <section className="rounded-2xl border border-slate-100 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400">
+              <User className="h-5 w-5" />
+            </div>
+            <div className="min-w-0">
+              <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">Account</h2>
+              <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{account.name} · {account.email}</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={handleSignOut}
+            className="mt-4 inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3.5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+          >
+            <LogOut className="h-4 w-4" />
+            Sign out
+          </button>
+        </section>
+      )}
 
       <section
         id="reminder"
@@ -172,7 +202,7 @@ export function Settings() {
       <section className="rounded-2xl border border-red-200 bg-white p-5 dark:border-red-950 dark:bg-slate-900">
         <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">Data</h2>
         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-          Remove your imported planner, progress, and reminder settings.
+          Remove your study progress and reminder settings.
         </p>
         <button
           type="button"
@@ -183,6 +213,7 @@ export function Settings() {
           Reset app data
         </button>
       </section>
+
     </div>
   );
 }
