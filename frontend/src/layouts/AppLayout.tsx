@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
-import { LayoutDashboard, BookOpen, Calendar, Clock, Shield, Sun, Moon, Settings } from 'lucide-react';
+import { LayoutDashboard, BookOpen, Calendar, Clock, BookMarked, Shield, Sun, Moon, Settings } from 'lucide-react';
 import { getActiveFestivalTheme } from '../services/festivalTheme';
 
 const navItems = [
@@ -8,6 +8,7 @@ const navItems = [
   { to: '/mission', label: 'Mission', icon: BookOpen },
   { to: '/calendar', label: 'Calendar', icon: Calendar },
   { to: '/timetable', label: 'Timetable', icon: Clock },
+  { to: '/syllabus', label: 'Syllabus', icon: BookMarked },
 ];
 
 export function AppLayout() {

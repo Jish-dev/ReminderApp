@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { Bell, LogOut, Moon, Sun, Trash2, User } from 'lucide-react';
+import { Bell, FileText, LogOut, Moon, Sun, Trash2, User } from 'lucide-react';
+import { clearImportedSyllabus, loadImportedSyllabus } from '../services/syllabusImport';
+import { SyllabusImportModal } from '../components/SyllabusImportModal';
 import {
   loadReminderSettings,
   requestReminderPermission,
@@ -14,6 +16,8 @@ export function Settings() {
   );
   const [reminder, setReminder] = useState<ReminderSettings>(() => loadReminderSettings());
   const [message, setMessage] = useState('');
+  const [showSyllabusImport, setShowSyllabusImport] = useState(false);
+  const [customSyllabus, setCustomSyllabus] = useState(() => loadImportedSyllabus());
   const account = getLocalAccount();
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
@@ -60,6 +64,7 @@ export function Settings() {
     localStorage.removeItem('mission_khaki_daily_v1');
     localStorage.removeItem('mission_khaki_morning_reminder');
     localStorage.removeItem('mission_khaki_custom_syllabus');
+    clearImportedSyllabus();
     window.location.href = '/';
   }
 
@@ -144,6 +149,28 @@ export function Settings() {
         </section>
       )}
 
+      <section className="rounded-2xl border border-slate-100 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-start gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFE8D2] text-[#A86A45]"><FileText className="h-5 w-5" /></div>
+          <div className="min-w-0 flex-1">
+            <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">Syllabus</h2>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              {customSyllabus ? `${customSyllabus.fileName} · ${customSyllabus.pageCount} pages` : 'Police Constable syllabus'}
+            </p>
+          </div>
+        </div>
+        <div className="mt-4 flex gap-2">
+          <button type="button" onClick={() => setShowSyllabusImport(true)} className="rounded-lg bg-emerald-700 px-3.5 py-2 text-sm font-semibold text-white">
+            {customSyllabus ? 'Change PDF' : 'Add PDF'}
+          </button>
+          {customSyllabus && (
+            <button type="button" onClick={() => { clearImportedSyllabus(); setCustomSyllabus(null); setMessage('Syllabus removed.'); }} className="rounded-lg border border-slate-200 px-3.5 py-2 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-300">
+              Remove
+            </button>
+          )}
+        </div>
+      </section>
+
       <section
         id="reminder"
         className="scroll-mt-20 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
@@ -213,6 +240,13 @@ export function Settings() {
           Reset app data
         </button>
       </section>
+
+      {showSyllabusImport && (
+        <SyllabusImportModal
+          onClose={() => setShowSyllabusImport(false)}
+          onImport={(syllabus) => setCustomSyllabus(syllabus)}
+        />
+      )}
 
     </div>
   );

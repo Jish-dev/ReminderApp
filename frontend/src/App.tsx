@@ -5,11 +5,15 @@ import { Dashboard } from './pages/Dashboard';
 import { DailyMission } from './pages/DailyMission';
 import { StudyCalendar } from './pages/StudyCalendar';
 import { Timetable } from './pages/Timetable';
+import { Syllabus } from './pages/Syllabus';
 import { Settings } from './pages/Settings';
 import { MissionProgressStore } from './types/planner';
 import { getOrCreateDayProgress, loadStore, saveStore } from './services/storage';
 import { loadReminderSettings, saveReminderSettings, showReminderNotification } from './services/reminders';
 import { createLocalAccount, getLocalAccount, isAuthenticated, signIn } from './services/auth';
+import { SyllabusImportModal } from './components/SyllabusImportModal';
+import { importSyllabusPdf, loadNormalizedSyllabus, replaceImportedSyllabus, type NormalizedSyllabus } from './services/syllabusImport';
+import { generatePlannerDaysFromSyllabus } from './services/syllabusPlanner';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -30,6 +34,37 @@ export default function App() {
   const [authEmail, setAuthEmail] = useState('');
   const [authPassword, setAuthPassword] = useState('');
   const [authError, setAuthError] = useState('');
+  const [showFirstSyllabus, setShowFirstSyllabus] = useState(false);
+
+  useEffect(() => {
+    const applySyllabus = (event?: Event) => {
+      const customEvent = event as CustomEvent<NormalizedSyllabus | null> | undefined;
+      const syllabus = customEvent && 'detail' in customEvent ? customEvent.detail : loadNormalizedSyllabus();
+      setStore((current) => ({
+        ...current,
+        plannerDays: syllabus ? generatePlannerDaysFromSyllabus(syllabus) : current.plannerDays,
+        importedFileName: syllabus?.fileName,
+        lastImportedAt: syllabus?.importedAt,
+      }));
+    };
+
+    applySyllabus();
+    window.addEventListener('mission-syllabus-change', applySyllabus);
+
+    if (!loadNormalizedSyllabus()) {
+      void fetch('/Police Constable-corrected.pdf')
+        .then((response) => {
+          if (!response.ok) throw new Error('Unable to load the bundled syllabus.');
+          return response.arrayBuffer();
+        })
+        .then((buffer) => importSyllabusPdf(new File([buffer], 'Police Constable-corrected.pdf', { type: 'application/pdf' })))
+        .then((syllabus) => replaceImportedSyllabus(syllabus))
+        .catch((error) => console.error('Failed to load bundled syllabus:', error));
+    }
+
+    return () => window.removeEventListener('mission-syllabus-change', applySyllabus);
+  }, []);
+
   useEffect(() => {
     saveStore(store);
   }, [store]);
@@ -227,10 +262,12 @@ export default function App() {
             />
             <Route path="/calendar" element={<StudyCalendar store={store} />} />
             <Route path="/timetable" element={<Timetable />} />
+            <Route path="/syllabus" element={<Syllabus />} />
             <Route path="/settings" element={<Settings />} />
           </Route>
         </Routes>
       </BrowserRouter>
+      {showFirstSyllabus && <SyllabusImportModal firstStart onClose={() => setShowFirstSyllabus(false)} />}
     </>
   );
 }
