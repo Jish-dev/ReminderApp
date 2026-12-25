@@ -77,14 +77,16 @@ export function AppLayout() {
 
   return (
     <div className="relative min-h-screen bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100 md:flex md:justify-center">
-      {festival.id === 'christmas' && (
-        <>
-          <div className="christmas-snow christmas-snow-one" aria-hidden="true">❄</div>
-          <div className="christmas-snow christmas-snow-two" aria-hidden="true">❄</div>
-          <div className="christmas-snow christmas-snow-three" aria-hidden="true">❄</div>
-        </>
-      )}
-      <div className="mx-auto flex min-h-screen w-full max-w-[480px] flex-col bg-slate-50 pb-[calc(78px+env(safe-area-inset-bottom))] shadow-xl dark:bg-slate-950 md:min-h-[780px] md:border-x md:border-slate-200 md:dark:border-slate-800">
+      <div className="relative mx-auto flex min-h-screen w-full max-w-[480px] flex-col overflow-hidden bg-slate-50 pb-[calc(78px+env(safe-area-inset-bottom))] shadow-xl dark:bg-slate-950 md:min-h-[780px] md:border-x md:border-slate-200 md:dark:border-slate-800">
+        {festival.id === 'christmas' && (
+          <>
+            <div className="christmas-snow christmas-snow-one" aria-hidden="true">❄</div>
+            <div className="christmas-snow christmas-snow-two" aria-hidden="true">❄</div>
+            <div className="christmas-snow christmas-snow-three" aria-hidden="true">❄</div>
+            <div className="christmas-snow christmas-snow-four" aria-hidden="true">✦</div>
+            <div className="christmas-snow christmas-snow-five" aria-hidden="true">❄</div>
+          </>
+        )}
         <header className="sticky top-0 z-40 flex min-h-[76px] items-center justify-between border-b border-slate-200/80 bg-white/95 px-4 py-3 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95">
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-emerald-600 text-white shadow-lg shadow-emerald-600/20">
@@ -96,7 +98,7 @@ export function AppLayout() {
               </p>
               <p className="mt-0.5 truncate text-[17px] font-extrabold leading-tight text-slate-900 dark:text-slate-100">Mission Khaki</p>
               {festival.name && (
-                <span className="mt-1 inline-flex rounded-full border border-white/20 bg-white/10 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.12em] text-amber-700 dark:text-amber-300">
+                <span className="header-festival-badge mt-1 inline-flex rounded-full border border-white/20 bg-white/10 px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.12em]">
                   {festivalCharacter} {festival.name}
                 </span>
               )}
