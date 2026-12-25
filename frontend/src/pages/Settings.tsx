@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Bell, FileText, LogOut, Moon, Sun, Trash2, User } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Bell, Clock, FileText, LogOut, Moon, Sun, Trash2, User } from 'lucide-react';
 import { clearImportedSyllabus, loadImportedSyllabus } from '../services/syllabusImport';
 import { SyllabusImportModal } from '../components/SyllabusImportModal';
 import {
@@ -64,6 +65,8 @@ export function Settings() {
     localStorage.removeItem('mission_khaki_daily_v1');
     localStorage.removeItem('mission_khaki_morning_reminder');
     localStorage.removeItem('mission_khaki_custom_syllabus');
+    localStorage.removeItem('mission_khaki_study_time');
+    localStorage.removeItem('mission_khaki_custom_timetable');
     clearImportedSyllabus();
     window.location.href = '/';
   }
@@ -126,6 +129,18 @@ export function Settings() {
         </div>
 
       </section>
+
+      <Link to="/custom-timetable" className="flex items-center gap-3 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400">
+            <Clock className="h-5 w-5" />
+          </div>
+          <div>
+            <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">Create your own timetable</h2>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Change the whole study schedule.</p>
+          </div>
+        </div>
+      </Link>
 
       {account && (
         <section className="rounded-2xl border border-slate-100 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">

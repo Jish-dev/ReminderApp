@@ -5,6 +5,7 @@ import { Dashboard } from './pages/Dashboard';
 import { DailyMission } from './pages/DailyMission';
 import { StudyCalendar } from './pages/StudyCalendar';
 import { Timetable } from './pages/Timetable';
+import { CustomTimetable } from './pages/CustomTimetable';
 import { Syllabus } from './pages/Syllabus';
 import { Settings } from './pages/Settings';
 import { MissionProgressStore } from './types/planner';
@@ -262,6 +263,7 @@ export default function App() {
             />
             <Route path="/calendar" element={<StudyCalendar store={store} />} />
             <Route path="/timetable" element={<Timetable />} />
+            <Route path="/custom-timetable" element={<CustomTimetable />} />
             <Route path="/syllabus" element={<Syllabus />} />
             <Route path="/settings" element={<Settings />} />
           </Route>

@@ -1,5 +1,5 @@
 import { CalendarDays, Clock } from 'lucide-react';
-import { SUNDAY_TIMETABLE, WEEKDAY_TIMETABLE } from '../data/defaultTimetable';
+import { getTimetableForDay, SUNDAY_TIMETABLE, WEEKDAY_TIMETABLE } from '../data/defaultTimetable';
 
 function ScheduleCard({
   title,
@@ -41,6 +41,9 @@ function ScheduleCard({
 }
 
 export function Timetable() {
+  const weekdaySlots = getTimetableForDay('Monday', 2);
+  const sundaySlots = getTimetableForDay('Sunday', 0);
+
   return (
     <div className="space-y-5">
       <div>
@@ -48,8 +51,8 @@ export function Timetable() {
         <h1 className="mt-1 text-[26px] font-extrabold text-slate-950 dark:text-slate-100">Timetable</h1>
         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Built-in weekday and Sunday schedule</p>
       </div>
-      <ScheduleCard title="Monday - Saturday" subtitle="270 minutes" slots={WEEKDAY_TIMETABLE} />
-      <ScheduleCard title="Sunday revision" subtitle="420 minutes" slots={SUNDAY_TIMETABLE} sunday />
+      <ScheduleCard title="Monday - Saturday" subtitle={`${weekdaySlots.reduce((sum, slot) => sum + slot.durationMinutes, 0)} minutes`} slots={weekdaySlots} />
+      <ScheduleCard title="Sunday revision" subtitle={`${sundaySlots.reduce((sum, slot) => sum + slot.durationMinutes, 0)} minutes`} slots={sundaySlots} sunday />
     </div>
   );
 }

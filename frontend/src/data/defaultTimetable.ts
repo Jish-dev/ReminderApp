@@ -1,4 +1,6 @@
 import { TimetableSlot } from '../types/planner';
+import { loadStudyTime } from '../services/studyTime';
+import { loadCustomTimetable } from '../services/customTimetable';
 
 export const WEEKDAY_TIMETABLE: TimetableSlot[] = [
   { id: 'slot-1', timeRange: '06:00–06:15 AM', activity: 'Previous day revision', durationMinutes: 15 },
@@ -20,7 +22,55 @@ export const SUNDAY_TIMETABLE: TimetableSlot[] = [
 ];
 
 export function getTimetableForDay(weekday: string, dayNumber = 0): TimetableSlot[] {
-  if (weekday.toLowerCase().includes('sun')) return SUNDAY_TIMETABLE;
-  if (dayNumber === 1) return WEEKDAY_TIMETABLE.filter((slot) => slot.id !== 'slot-1');
-  return WEEKDAY_TIMETABLE;
+  const custom = loadCustomTimetable();
+  const usingCustom =
+    (!weekday.toLowerCase().includes('sun') && custom.weekday.length > 0) ||
+    (weekday.toLowerCase().includes('sun') && custom.sunday.length > 0);
+  let base = weekday.toLowerCase().includes('sun')
+    ? SUNDAY_TIMETABLE
+    : dayNumber === 1
+      ? WEEKDAY_TIMETABLE.filter((slot) => slot.id !== 'slot-1')
+      : WEEKDAY_TIMETABLE;
+  if (weekday.toLowerCase().includes('sun') && custom.sunday.length) base = custom.sunday;
+  if (!weekday.toLowerCase().includes('sun') && custom.weekday.length) {
+    base = dayNumber === 1
+      ? custom.weekday.filter((slot) => slot.id !== 'slot-1')
+      : custom.weekday;
+  }
+  if (usingCustom) return base;
+  const settings = loadStudyTime();
+
+  let [hours, minutes] = settings.startTime.split(':').map(Number);
+  if (!Number.isFinite(hours) || !Number.isFinite(minutes)) {
+    hours = 6;
+    minutes = 0;
+  }
+
+  const formatTime = (totalMinutes: number) => {
+    const normalized = ((totalMinutes % 1440) + 1440) % 1440;
+    const hour24 = Math.floor(normalized / 60);
+    const minute = normalized % 60;
+    const period = hour24 >= 12 ? 'PM' : 'AM';
+    const hour12 = hour24 % 12 || 12;
+    return `${String(hour12).padStart(2, '0')}:${String(minute).padStart(2, '0')} ${period}`;
+  };
+
+  const originalTotal = base.reduce((total, slot) => total + slot.durationMinutes, 0);
+  const remainingSlots = base.length;
+  let allocated = 0;
+  const scaledBase = base.map((slot, index) => {
+    if (index === remainingSlots - 1) {
+      return { ...slot, durationMinutes: settings.durationMinutes - allocated };
+    }
+    const duration = Math.max(5, Math.round((slot.durationMinutes / originalTotal) * settings.durationMinutes));
+    allocated += duration;
+    return { ...slot, durationMinutes: duration };
+  });
+
+  let cursor = hours * 60 + minutes;
+  return scaledBase.map((slot) => {
+    const start = formatTime(cursor);
+    cursor += slot.durationMinutes;
+    return { ...slot, timeRange: `${start}–${formatTime(cursor)}` };
+  });
 }
