@@ -40,9 +40,10 @@ export const EXAM_MARK_DISTRIBUTION: SyllabusSubject[] = [
     titleEn: 'Geography',
     marks: 5,
     subtopics: [
-      'അടിസ്ഥാന തത്വങ്ങൾ: ഭൂമിയുടെ ഘടന, അന്തരീക്ഷം, പാറകൾ, മാപ്പുകൾ, വിദൂരസംവേദനം, GIS',
-      'ഇന്ത്യ: ഭൂപ്രകൃതി, നദികൾ, കാലാവസ്ഥ, കൃഷി, ധാതുക്കൾ, ഗതാഗതം',
-      'കേരളം: ജില്ലകൾ, നദികൾ, വന്യജീവി, കൃഷിയും ഗവേഷണ സ്ഥാപനങ്ങളും, ഊർജ്ജസ്രോതസ്സുകൾ',
+      'അടിസ്ഥാന തത്വങ്ങൾ: ഭൂമിയുടെ ഘടന, അന്തരീക്ഷം, പാറകൾ, ഭൂപ്രതലരൂപങ്ങൾ, കാലാവസ്ഥ, ഋതുക്കൾ, മാപ്പുകൾ, ടോപ്പോഗ്രാഫിക് മാപ്പുകൾ, ചിഹ്നങ്ങൾ, വിദൂരസംവേദനം, GIS',
+      'പരിസ്ഥിതി: വിവിധതരം മലിനീകരണം, മഹാസമുദ്രങ്ങൾ, സമുദ്രചലനങ്ങൾ, ഭൂഖണ്ഡങ്ങൾ, ലോകരാഷ്ട്രങ്ങളും അവയുടെ പ്രത്യേകതകളും',
+      'ഇന്ത്യ: ഭൂപ്രകൃതി, സംസ്ഥാനങ്ങൾ, നദികൾ, കാലാവസ്ഥ, പ്രകൃതിസസ്യജാലം, കൃഷി, ധാതുക്കൾ, വ്യവസായം, റെയിൽ-റോഡ്-വായു-ജല ഗതാഗതം',
+      'കേരളം: ജില്ലകൾ, ഭൂപ്രകൃതി, നദികൾ, കാലാവസ്ഥ, വന്യജീവി, കൃഷി, ഗവേഷണ സ്ഥാപനങ്ങൾ, ധാതുക്കൾ, വ്യവസായം, ഊർജ്ജസ്രോതസ്സുകൾ',
     ],
   },
   {
@@ -52,8 +53,10 @@ export const EXAM_MARK_DISTRIBUTION: SyllabusSubject[] = [
     titleEn: 'Economics',
     marks: 5,
     subtopics: [
-      'പഞ്ചവത്സര പദ്ധതികൾ, പ്ലാനിംഗ് കമ്മീഷൻ, നീതി ആയോഗ്',
-      'നവസാമ്പത്തിക പരിഷ്കാരങ്ങൾ, ധനകാര്യ സ്ഥാപനങ്ങൾ, കാർഷിക വിളകൾ, ഹരിത വിപ്ലവം',
+      'ഇന്ത്യൻ സമ്പദ്വ്യവസ്ഥ: സമ്പദ്വ്യവസ്ഥയുടെ മേഖലകൾ',
+      'പഞ്ചവത്സര പദ്ധതികൾ, Planning Commission, നീതി ആയോഗ്',
+      'നവസാമ്പത്തിക പരിഷ്കാരങ്ങൾ, ധനകാര്യ സ്ഥാപനങ്ങൾ',
+      'കാർഷിക വിളകൾ, ധാതുക്കൾ, ഹരിതവിപ്ലവം',
     ],
   },
   {
@@ -75,8 +78,11 @@ export const EXAM_MARK_DISTRIBUTION: SyllabusSubject[] = [
     titleEn: 'Kerala Governance & Systems',
     marks: 3,
     subtopics: [
-      'സംസ്ഥാന സിവിൽ സർവ്വീസ്, വിവിധ കമ്മീഷനുകൾ, ദുരന്ത നിവാരണ അതോറിറ്റി',
-      'തണ്ണീർത്തട സംരക്ഷണം, ഭൂപരിഷ്കരണങ്ങൾ, സാമൂഹ്യക്ഷേമം, സ്ത്രീ-ശിശു-മുതിർന്ന പൗര സംരക്ഷണം',
+      'കേരള സംസ്ഥാന സിവിൽ സർവീസ്, ഭരണഘടനാ സ്ഥാപനങ്ങൾ, വിവിധ കമ്മീഷനുകൾ',
+      'സാമ്പത്തിക-വാണിജ്യ അടിസ്ഥാന വിവരങ്ങൾ, ദുരന്ത നിവാരണ അതോറിറ്റി',
+      'തണ്ണീർത്തട സംരക്ഷണം, തൊഴിൽ-ജോലി പദ്ധതികൾ, ദേശീയ ഗ്രാമീനതൊഴിൽ പദ്ധതികൾ',
+      'ഭൂപരിഷ്കരണം, സീറ്റ് നിയമനം, കടം ഇടപാടുകൾ, സാമൂഹ്യക്ഷേമം',
+      'സ്ത്രീകൾ, കുട്ടികൾ, മുതിർന്ന പൗരന്മാർ എന്നിവരുടെ സംരക്ഷണം',
     ],
   },
   {
@@ -86,8 +92,13 @@ export const EXAM_MARK_DISTRIBUTION: SyllabusSubject[] = [
     titleEn: 'Biology & Public Health',
     marks: 4,
     subtopics: [
-      'മനുഷ്യ ശരീരം, ജീവകങ്ങളും ധാതുക്കളും, അപര്യാപ്തതാ രോഗങ്ങൾ',
-      'സാംക്രമിക രോഗങ്ങൾ, ജീവിതശൈലീരോഗങ്ങൾ, കേരളത്തിലെ ആരോഗ്യക്ഷേമ പ്രവർത്തനങ്ങൾ, പരിസ്ഥിതി',
+      'മനുഷ്യശരീരത്തെക്കുറിച്ചുള്ള പൊതുവിജ്ഞാനം',
+      'ജീവകങ്ങളും ധാതുക്കളും; അപര്യാപ്തത മൂലമുണ്ടാകുന്ന രോഗങ്ങൾ',
+      'സാംക്രമിക രോഗങ്ങൾ, രോഗകാരികൾ',
+      'ജീവിതശൈലി രോഗങ്ങൾ',
+      'കേരളത്തിലെ ആരോഗ്യപരിപാലന പ്രവർത്തനങ്ങൾ',
+      'അടിസ്ഥാന ആരോഗ്യവിജ്ഞാനം',
+      'പരിസ്ഥിതി, പരിസ്ഥിതി പ്രശ്നങ്ങൾ',
     ],
   },
   {
@@ -140,8 +151,8 @@ export const EXAM_MARK_DISTRIBUTION: SyllabusSubject[] = [
     titleEn: 'Maths & Mental Ability',
     marks: 10,
     subtopics: [
-      'ലഘുഗണിതം (5 മാർക്ക്): Percentage, Profit & Loss, SI/CI, Ratio, Time & Distance, Time & Work, Average, Mensuration, Progressions',
-      'മാനസിക ശേഷി (5 മാർക്ക്): Series, Analogy, Odd man out, Coding-Decoding, Family Relations, Direction, Clock, Calendar, Clerical Ability',
+      'ലഘുഗണിതം (5 മാർക്ക്): Numbers & Basic Operations, Fractions & Decimals, Percentage, Profit & Loss, SI/CI, Ratio & Proportion, Time & Distance, Time & Work, Average, Laws of Exponents, Mensuration, Progressions',
+      'മാനസിക ശേഷി (5 മാർക്ക്): Number/Letter Series, Mathematical Signs, Syllogism, Word/Alphabet/Number Analogy, Odd Man Out, Number Problems, Coding-Decoding, Family Relations, Direction, Clock, Calendar, Clerical Ability',
     ],
   },
   {
@@ -151,8 +162,8 @@ export const EXAM_MARK_DISTRIBUTION: SyllabusSubject[] = [
     titleEn: 'General English',
     marks: 10,
     subtopics: [
-      'Grammar (5 Marks): Tenses, Voice, Speech, Articles, Prepositions, Concord, Question Tags, Conditionals',
-      'Vocabulary (5 Marks): Synonyms, Antonyms, Phrasal Verbs, Idioms, One Word Substitutes, Spelling, Abbreviations',
+      'Grammar (5 Marks): Sentence types, Parts of Speech, Subject-Verb Agreement, Articles, Primary & Modal Auxiliaries, Question Tags, Infinitives & Gerunds, Tenses, Conditional Sentences, Prepositions, Correlatives, Direct/Indirect Speech, Active/Passive Voice, Sentence Correction, Degrees of Comparison',
+      'Vocabulary (5 Marks): Singular/Plural, Gender, Collective Nouns, Prefix/Suffix, Compound Words, Synonyms, Antonyms, Phrasal Verbs, Foreign Words & Phrases, Confused Words, Spelling, Idioms, One Word Substitutes, Common Abbreviations',
     ],
   },
   {

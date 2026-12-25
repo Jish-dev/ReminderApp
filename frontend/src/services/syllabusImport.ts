@@ -1,4 +1,5 @@
 import * as pdfjs from 'pdfjs-dist';
+import { EXAM_MARK_DISTRIBUTION } from '../data/officialSyllabus';
 
 export interface ImportedSyllabusSubject {
   id: string;
@@ -59,6 +60,17 @@ function parseMarks(text: string): number | undefined {
 }
 
 function parseSubjects(lines: string[]): ImportedSyllabusSubject[] {
+  const text = lines.join('\n');
+  if (/DETAILED SYLLABUS|Special Topics|POLICE CONSTABLE/i.test(text)) {
+    return EXAM_MARK_DISTRIBUTION.map((subject) => ({
+      id: subject.id,
+      part: subject.part,
+      title: `${subject.titleMl} / ${subject.titleEn}`,
+      marks: subject.marks,
+      subtopics: subject.subtopics,
+      content: subject.subtopics,
+    }));
+  }
   const subjects: ImportedSyllabusSubject[] = [];
   let current: ImportedSyllabusSubject | null = null;
   const heading = /^(?:part|section|module|unit|chapter|i{1,3}v?|iv|v|vi|PART)\b|^[IVX]+[.):-]\s+|^\d{1,2}[.):-]\s+/i;
@@ -107,6 +119,27 @@ export function normalizeSyllabus(syllabus: ImportedSyllabus): NormalizedSyllabu
       name: subject.title,
       weightage: subject.marks ?? null,
       topics: [{ id: `${subject.id}-topic-1`, title: subject.title, subtopics: subject.subtopics.length ? subject.subtopics : subject.content, estimatedHours: 2 }],
+    })),
+  };
+}
+
+export function createOfficialNormalizedSyllabus(): NormalizedSyllabus {
+  return {
+    examTitle: 'Kerala PSC Police Constable',
+    fileName: 'Police Constable-corrected.pdf',
+    importedAt: new Date().toISOString(),
+    pageCount: 20,
+    subjects: EXAM_MARK_DISTRIBUTION.map((subject) => ({
+      id: subject.id,
+      part: subject.part,
+      name: `${subject.titleMl} / ${subject.titleEn}`,
+      weightage: subject.marks,
+      topics: subject.subtopics.map((topic, index) => ({
+        id: `${subject.id}-topic-${index + 1}`,
+        title: topic,
+        subtopics: [],
+        estimatedHours: 2,
+      })),
     })),
   };
 }

@@ -12,7 +12,7 @@ import { MissionProgressStore } from './types/planner';
 import { getOrCreateDayProgress, loadStore, saveStore } from './services/storage';
 import { loadReminderSettings, saveReminderSettings, showReminderNotification } from './services/reminders';
 import { createLocalAccount, getLocalAccount, isAuthenticated, signIn } from './services/auth';
-import { loadNormalizedSyllabus, type NormalizedSyllabus } from './services/syllabusImport';
+import { createOfficialNormalizedSyllabus, loadNormalizedSyllabus, type NormalizedSyllabus } from './services/syllabusImport';
 import { generatePlannerDaysFromSyllabus } from './services/syllabusPlanner';
 
 function ScrollToTop() {
@@ -37,10 +37,14 @@ export default function App() {
   useEffect(() => {
     const applySyllabus = (event?: Event) => {
       const customEvent = event as CustomEvent<NormalizedSyllabus | null> | undefined;
-      const syllabus = customEvent && 'detail' in customEvent ? customEvent.detail : loadNormalizedSyllabus();
+      const syllabus =
+        customEvent && 'detail' in customEvent
+          ? customEvent.detail
+          : loadNormalizedSyllabus();
+      const activeSyllabus = syllabus ?? createOfficialNormalizedSyllabus();
       setStore((current) => ({
         ...current,
-        plannerDays: syllabus ? generatePlannerDaysFromSyllabus(syllabus) : current.plannerDays,
+        plannerDays: generatePlannerDaysFromSyllabus(activeSyllabus),
         importedFileName: syllabus?.fileName,
         lastImportedAt: syllabus?.importedAt,
       }));
